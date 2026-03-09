@@ -1,0 +1,30 @@
+<div [formGroup]="practiceForm()">
+  <label [attr.for]="practiceQuestion().key"
+    >{{practiceQuestion().label}}</label
+  >
+
+  <div>
+    @switch(practiceQuestion().controlType) { @case('textbox'){
+    <input
+      [formControlName]="practiceQuestion().key"
+      [id]="practiceQuestion().key"
+      [type]="practiceQuestion().key"
+    />
+    } @case('dropdown') {
+    <select
+      [formControlName]="practiceQuestion().key"
+      [id]="practiceQuestion().key"
+    >
+      @for(practiceOpt of practiceQuestion().options; track practiceOpt){
+      <option [value]="practiceOpt.key">{{practiceOpt.value}}</option>
+      }
+    </select>
+    } }
+  </div>
+
+  @if(!isValid) {
+  <div class="practice-error-message">
+    {{practiceQuestion().label}} is required
+  </div>
+  }
+</div>

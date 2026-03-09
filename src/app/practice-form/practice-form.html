@@ -1,0 +1,25 @@
+<div>
+  <form (ngSubmit)="onPracticeSubmit()" [formGroup]="practiceForm()">
+    @for(practiceQuestion of practiceQuestions(); track practiceQuestion){
+    <div class="practice-form-row">
+      <app-practice-form-question
+        [practiceQuestion]="practiceQuestion"
+        [practiceForm]="practiceForm()"
+      ></app-practice-form-question>
+    </div>
+    }
+
+    <div class="practice-form-row">
+      <button type="submit" [disabled]="!practiceForm().valid">
+        Save Practice
+      </button>
+    </div>
+  </form>
+
+  @if(practicePayload) {
+  <div class="practice-form-row">
+    <strong>Saved the following practice values</strong> <br />
+    {{practicePayload}}
+  </div>
+  }
+</div>
